@@ -29,8 +29,13 @@ body.q{padding:max(14px,env(safe-area-inset-top)) 26px calc(34px + env(safe-area
 #qStage{perspective:1400px}#qPage{position:relative;background:#fbf4dd;color:#1d1708;border:3px double #a8842f;border-radius:6px;padding:18px 14px 40px;min-height:70vh;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 8px 24px #0007;backface-visibility:hidden}
 #qPage::after{content:"";position:absolute;left:0;bottom:0;border-style:solid;border-width:34px 34px 0 0;border-color:#d9c58c var(--bg) transparent transparent;box-shadow:3px -3px 6px #0004}
 #qText{font-family:'Amiri Quran','Amiri','Geeza Pro',serif;font-size:var(--q,1.55rem);line-height:2.5;text-align:justify;text-align-last:center}
-@media (orientation:landscape){#qText{font-size:calc(var(--q,1.55rem)*1.35)}}
 .sh{display:block;border:2px solid #a8842f;border-radius:8px;text-align:center;text-align-last:center;margin:8px 0;background:#efe2b8}.bs{display:block;text-align:center;text-align-last:center}
+#qr.reading{padding:max(6px,env(safe-area-inset-top)) 4px max(6px,env(safe-area-inset-bottom));overflow:hidden}#qr.reading .qw{max-width:none;height:100%}
+#qRead{display:flex;flex-direction:column;height:100%}#qStage{flex:1;min-height:0;position:relative;perspective:1400px;overflow:hidden}
+#qPage{height:100%;min-height:0!important;overflow:auto;padding:10px 12px!important;touch-action:pan-y}#qPage::after{display:none}
+#qText{line-height:2.15!important;font-size:22px}
+#qFold{position:absolute;top:0;width:0;height:0;pointer-events:none;z-index:2;background:linear-gradient(var(--a),#0000 0 50%,#c9b06c 50%,#f6ecc8 75%);filter:drop-shadow(0 4px 5px #0008)}
+.full #qBar,.full #qHead,.full #qFoot{display:none}#qExit{display:none;position:absolute;bottom:4px;left:4px;z-index:3;opacity:.55}.full #qExit{display:block}
 </style></head><body><div id="frame"><i class="fr"></i><i class="fr"></i><i class="fr"></i><i class="fr"></i></div><main>
 <h1>مشروع حياة</h1><div>مليار ذكر</div>
 <svg id="arch" viewBox="0 0 400 270" style="display:none;width:100%;max-height:24vh;margin-top:8px;border-radius:14px" role="img" aria-label="ألا بذكر الله تطمئن القلوب">
@@ -57,7 +62,7 @@ body.q{padding:max(14px,env(safe-area-inset-top)) 26px calc(34px + env(safe-area
 <button id="aPrev">السابق</button><button id="aAgain">إعادة العد</button><button id="aNext">التالي</button><div id="aMore"></div></div></div>
 <div id="qr" hidden><div class="qw"><div id="qHome"><button id="qBack">رجوع</button><h2>الْقُرْآنُ الْكَرِيمُ</h2><p id="qStat"></p><button id="qGet">تحميل المصحف</button>
 <button id="qCont">متابعة القراءة</button><br><input id="qNum" inputmode="numeric" placeholder="رقم الصفحة"><button id="qGo">انتقال</button><div id="qList"></div><small>النص: مشروع تنزيل Tanzil، عبر Al Quran Cloud</small></div>
-<div id="qRead" hidden><button id="qIdx">الفهرس</button><button id="qSm">أ−</button><button id="qBg">أ+</button><div id="qHead"></div><div id="qStage"><div id="qPage"><div id="qText"></div></div></div><button id="qPrev">السابقة</button> <b id="qPn"></b> <button id="qNext">التالية</button></div></div></div>
+<div id="qRead" hidden><div id="qBar"><button id="qIdx">الفهرس</button><button id="qSm">أ−</button><button id="qBg">أ+</button><button id="qFs">ملء الشاشة</button></div><div id="qHead"></div><div id="qStage"><div id="qFold"></div><button id="qExit">خروج</button><div id="qPage"><div id="qText"></div></div></div><div id="qFoot"><button id="qPrev">السابقة</button> <b id="qPn"></b> <button id="qNext">التالية</button></div></div></div></div>
 <div id="toast" role="status"></div>
 <script>
 /*CORE*/
@@ -171,20 +176,32 @@ async function qDownload(){$('qGet').disabled=true;const why=[];
  const ways=[...QU.map(u=>async()=>{$('qStat').textContent='جارٍ تحميل المصحف…';return (await qJson(u)).data.surahs.map(s=>({n:s.name,a:s.ayahs.map(qText)}))}),...QU.map(u=>()=>qByJuz(u.replace('quran/quran-uthmani','juz/')))];
  for(const way of ways){try{const d=await way();if(!qValid(d))throw new Error('لم يجتز فحص الاكتمال');QD=d;try{await qDb('readwrite',d)}catch(e){toast('تعذر الحفظ للقراءة دون إنترنت')}qHome();return}catch(e){why.push(e.message)}}
  $('qStat').textContent='تعذر التحميل. السبب: '+[...new Set(why)].join('، ')+(location.protocol==='https:'?'':' (افتح التطبيق من رابط الاستضافة https)');$('qGet').disabled=false}
-function qHome(){$('qRead').hidden=true;$('qHome').hidden=false;$('qGet').hidden=!!QD;$('qGet').disabled=false;$('qCont').hidden=!QD;$('qStat').textContent=QD?'':'يُحمّل المصحف مرة واحدة بالإنترنت ثم يُحفظ على الجهاز.';
+function qHome(){$('qr').classList.remove('reading');$('qRead').classList.remove('full');$('qRead').hidden=true;$('qHome').hidden=false;$('qGet').hidden=!!QD;$('qGet').disabled=false;$('qCont').hidden=!QD;$('qStat').textContent=QD?'':'يُحمّل المصحف مرة واحدة بالإنترنت ثم يُحفظ على الجهاز.';
  $('qList').innerHTML='';if(QD)QD.forEach((s,i)=>{const b=document.createElement('button');b.append(el('span',f(i+1)+'. '+s.n),el('span','ص '+f(s.a[0][1])));b.onclick=()=>qShow(s.a[0][1]);$('qList').append(b)})}
-function qShow(p){QS.p=p;qKeep();$('qHome').hidden=true;$('qRead').hidden=false;const T=$('qText');T.innerHTML='';let names=[],juz;
+function qShow(p){QS.p=p;qKeep();$('qHome').hidden=true;$('qRead').hidden=false;$('qr').classList.add('reading');const T=$('qText');T.innerHTML='';let names=[],juz;
  QD.forEach((s,i)=>s.a.forEach((a,k)=>{if(a[1]!==p)return;juz=juz||a[2];if(!names.includes(s.n))names.push(s.n);let t=a[0];if(k===0){T.append(el('span',s.n,'sh'));const w=t.split(' ');if(i!==0&&i!==8&&w.length>4&&w[0].startsWith('ب')){T.append(el('span',w.slice(0,4).join(' '),'bs'));t=w.slice(4).join(' ')}}T.append(t+' ﴿'+f(k+1)+'﴾ ')}));
- $('qHead').textContent=names.join(' - ')+' | الجزء '+f(juz);$('qPn').textContent=f(p);$('qPage').style.setProperty('--q',QS.fs+'rem');$('qr').scrollTop=0}
-function qTurn(d){const p=QS.p+d,P=$('qPage');if(qBusy)return;if(p<1||p>604){P.style.transform='';return}qBusy=true;P.style.transformOrigin=d>0?'left center':'right center';P.style.transition='transform .25s';P.style.transform='rotateY('+(d>0?-90:90)+'deg)';
- setTimeout(()=>{qShow(p);P.style.transition='none';P.style.transform='';qBusy=false},260)}
-let qx=null,qy;const P=$('qPage');P.onpointerdown=e=>{qx=e.clientX;qy=e.clientY;P.style.transition='none'};
-P.onpointermove=e=>{if(qx===null)return;const d=e.clientX-qx;if(Math.abs(d)<Math.abs(e.clientY-qy))return;P.style.transformOrigin=d<0?'left center':'right center';P.style.transform='rotateY('+Math.max(-50,Math.min(50,d/5))+'deg)'};
-P.onpointerup=e=>{if(qx===null)return;const d=e.clientX-qx,h=Math.abs(d)>60&&Math.abs(d)>Math.abs(e.clientY-qy);qx=null;P.style.transition='transform .2s';if(h)qTurn(d<0?1:-1);else P.style.transform=''};
-P.onpointercancel=()=>{qx=null;P.style.transform=''};
+ $('qHead').textContent=names.join(' - ')+' | الجزء '+f(juz);$('qPn').textContent=f(p);qFit();$('qPage').scrollTop=0}
+function qFit(){if($('qRead').hidden)return;const P=$('qPage'),T=$('qText'),W=P.clientWidth;let base;
+ if(innerWidth>innerHeight)base=W/24;else{let lo=12,hi=W/11;for(let i=0;i<10;i++){const m=(lo+hi)/2;T.style.fontSize=m+'px';T.offsetHeight<=P.clientHeight-28?lo=m:hi=m}base=lo}
+ T.style.fontSize=base*(QS.z||1)+'px'}
+function qZoom(z){QS.z=Math.min(3,Math.max(.8,z));qKeep();qFit()}
+function qFold(dx){const F=$('qFold'),n=Math.min(140,Math.abs(dx)*.6);F.style.width=F.style.height=n+'px';F.style.left=dx>0?'0':'auto';F.style.right=dx>0?'auto':'0';F.style.setProperty('--a',dx>0?'to bottom right':'to bottom left')}
+function qTurn(d){const p=QS.p+d,P=$('qPage');if(qBusy)return;if(p<1||p>604){P.style.transform='';qFold(0);return}qBusy=true;qFold(d*200);P.style.transformOrigin=d>0?'right center':'left center';P.style.transition='transform .3s';P.style.transform='rotateY('+d*90+'deg)';
+ setTimeout(()=>{P.style.transition='none';P.style.transform='';qFold(0);qShow(p);qBusy=false},310)}
+const P=$('qPage'),pts=new Map();let qx=null,qy,pinch=null;
+const dist=()=>{const[a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+const still=()=>{P.style.transform='';qFold(0)};
+P.onpointerdown=e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});P.style.transition='none';if(pts.size===2){pinch={d:dist(),z:QS.z||1};qx=null;still()}else if(pts.size===1){qx=e.clientX;qy=e.clientY}};
+P.onpointermove=e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&pts.size===2)return qZoom(pinch.z*dist()/pinch.d);if(qx===null)return;const d=e.clientX-qx;if(Math.abs(d)<Math.abs(e.clientY-qy))return;P.style.transformOrigin=d>0?'right center':'left center';P.style.transform='rotateY('+Math.max(-35,Math.min(35,d/6))+'deg)';qFold(d)};
+function qUp(e){if(!pts.delete(e.pointerId))return;if(pts.size<2)pinch=null;if(qx===null)return;const d=e.clientX-qx,h=e.type==='pointerup'&&Math.abs(d)>60&&Math.abs(d)>Math.abs(e.clientY-qy);qx=null;P.style.transition='transform .2s';h?qTurn(d>0?1:-1):still()}
+P.onpointerup=P.onpointercancel=qUp;
+for(const n of['gesturestart','gesturechange'])$('qr').addEventListener(n,e=>e.preventDefault());
+function qFull(on){$('qRead').classList.toggle('full',on);const d=document.documentElement;try{if(on){const r=d.requestFullscreen||d.webkitRequestFullscreen;r&&Promise.resolve(r.call(d)).catch(()=>{})}else if(document.fullscreenElement||document.webkitFullscreenElement){const x=document.exitFullscreen||document.webkitExitFullscreen;Promise.resolve(x.call(document)).catch(()=>{})}}catch(e){}setTimeout(qFit,250)}
+$('qFs').onclick=()=>qFull(true);$('qExit').onclick=()=>qFull(false);
+addEventListener('resize',()=>setTimeout(qFit,150));document.fonts&&document.fonts.addEventListener('loadingdone',qFit);
 $('openQr').onclick=async()=>{$('qr').hidden=false;document.body.style.overflow='hidden';if(!QD){try{const d=await qDb('readonly');if(d&&qValid(d))QD=d}catch(e){}}qHome()};
-$('qBack').onclick=()=>{$('qr').hidden=true;document.body.style.overflow=''};$('qGet').onclick=qDownload;$('qIdx').onclick=qHome;$('qCont').onclick=()=>qShow(QS.p);
+$('qBack').onclick=()=>{qFull(false);$('qr').hidden=true;document.body.style.overflow=''};$('qGet').onclick=qDownload;$('qIdx').onclick=qHome;$('qCont').onclick=()=>qShow(QS.p);
 $('qGo').onclick=()=>{const n=parseN($('qNum').value);if(!QD)return toast('حمّل المصحف أولًا');n&&n<=604?qShow(n):toast('أدخل رقمًا من ١ إلى ٦٠٤')};
 $('qPrev').onclick=()=>qTurn(-1);$('qNext').onclick=()=>qTurn(1);
-for(const[id,d]of[['qSm',-.15],['qBg',.15]])$(id).onclick=()=>{QS.fs=Math.min(3.2,Math.max(1,+(QS.fs+d).toFixed(2)));qKeep();$('qPage').style.setProperty('--q',QS.fs+'rem')};
+$('qSm').onclick=()=>qZoom((QS.z||1)-.15);$('qBg').onclick=()=>qZoom((QS.z||1)+.15);
 </script></body></html>
