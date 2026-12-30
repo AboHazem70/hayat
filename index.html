@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><title>مشروع حياة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="مشروع حياة"><meta name="application-name" content="مشروع حياة"><meta name="theme-color" content="#173f37"><title>مشروع حياة</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Amiri+Quran&display=swap">
 <style>
 :root{--bg:#f7f2e4;--card:#fffdf6;--ink:#123327;--em:#0b4d3a;--gold:#b8933f;--f:1}
@@ -36,6 +36,9 @@ body.q{padding:max(14px,env(safe-area-inset-top)) 26px calc(34px + env(safe-area
 #qText{line-height:2.15!important;font-size:22px}
 #qFold{position:absolute;top:0;width:0;height:0;pointer-events:none;z-index:2;background:linear-gradient(var(--a),#0000 0 50%,#c9b06c 50%,#f6ecc8 75%);filter:drop-shadow(0 4px 5px #0008)}
 .full #qBar,.full #qHead,.full #qFoot{display:none}#qExit{display:none;position:absolute;bottom:4px;left:4px;z-index:3;opacity:.55}.full #qExit{display:block}
+#qAu{border:1px solid var(--gold);border-radius:10px;padding:4px;margin:4px 0;background:var(--card)}#qAu select{max-width:48%;margin:2px;padding:6px}#qAu button{padding:6px 10px}
+.ay.on{background:#ffe27a;color:#000;border-radius:6px}.full #qAu select,.full #qAu label{display:none}#qAu[hidden]{display:none}
+#qPage.pw{background:#fff!important;color:#000!important}#qPage.pg{background:#e3f0e2!important;color:#0c2a18!important}#qPage.pn{background:#111a17!important;color:#f1e8cc!important}.pn .sh{background:#26362f}
 </style></head><body><div id="frame"><i class="fr"></i><i class="fr"></i><i class="fr"></i><i class="fr"></i></div><main>
 <h1>مشروع حياة</h1><div>مليار ذكر</div>
 <svg id="arch" viewBox="0 0 400 270" style="display:none;width:100%;max-height:24vh;margin-top:8px;border-radius:14px" role="img" aria-label="ألا بذكر الله تطمئن القلوب">
@@ -60,9 +63,11 @@ body.q{padding:max(14px,env(safe-area-inset-top)) 26px calc(34px + env(safe-area
 <p>إعداد إبراهيم فرج المتولي<br>نسألكم الدعاء</p></main><div id="box" hidden style="position:fixed;inset:0;background:#000a;z-index:5;overflow:auto;padding:20vh 16px"><section style="max-width:420px;margin:auto"><p id="boxT" style="white-space:pre-line"></p><input id="boxW" placeholder="اكتب: تصفير"><br><button id="boxY">تأكيد</button><button id="boxN">إلغاء</button></section></div><div id="adh" hidden><div class="aw"><button id="aBack">رجوع إلى المليار ذكر</button><h2>أَذْكَارٌ مُنَوَّعَةٌ</h2>
 <select id="aCat"></select><select id="aSel"></select><div id="aTitle"></div><div id="aText" class="ar"></div><button id="aRing"></button><div id="aStep"></div>
 <button id="aPrev">السابق</button><button id="aAgain">إعادة العد</button><button id="aNext">التالي</button><div id="aMore"></div></div></div>
-<div id="qr" hidden><div class="qw"><div id="qHome"><button id="qBack">رجوع</button><h2>الْقُرْآنُ الْكَرِيمُ</h2><p id="qStat"></p><button id="qGet">تحميل المصحف</button>
+<div id="qr" hidden><div class="qw"><div id="qAu" hidden><select id="auMode"><option value="a">آية بآية مع العرض (حفص)</option><option value="s">سورة كاملة (روايات متعددة، صوت فقط)</option></select><select id="auRec"></select><br><select id="auSura"></select><label id="auOnlyL"><input type="checkbox" id="auOnly" style="width:auto"> صوت فقط</label><br>
+<button id="auPlay">تشغيل</button><button id="auPause">إيقاف مؤقت</button><button id="auStop">إيقاف</button><button id="auPage">من هذه الصفحة</button><div id="auStat"></div></div>
+<div id="qHome"><button id="qBack">رجوع</button><h2>الْقُرْآنُ الْكَرِيمُ</h2><p id="qStat"></p><button id="qAuBtn2">التلاوة الصوتية</button><button id="qGet">تحميل المصحف</button>
 <button id="qCont">متابعة القراءة</button><br><input id="qNum" inputmode="numeric" placeholder="رقم الصفحة"><button id="qGo">انتقال</button><div id="qList"></div><small>النص: مشروع تنزيل Tanzil، عبر Al Quran Cloud</small></div>
-<div id="qRead" hidden><div id="qBar"><button id="qIdx">الفهرس</button><button id="qSm">أ−</button><button id="qBg">أ+</button><button id="qFs">ملء الشاشة</button></div><div id="qHead"></div><div id="qStage"><div id="qFold"></div><button id="qExit">خروج</button><div id="qPage"><div id="qText"></div></div></div><div id="qFoot"><button id="qPrev">السابقة</button> <b id="qPn"></b> <button id="qNext">التالية</button></div></div></div></div>
+<div id="qRead" hidden><div id="qBar"><button id="qIdx">الفهرس</button><button id="qSm">أ−</button><button id="qBg">أ+</button><button id="qFs">ملء الشاشة</button><button id="qAuBtn">التلاوة</button><select id="qTheme"><option value="">كريمي</option><option value="pw">أبيض</option><option value="pg">أخضر</option><option value="pn">ليلي</option></select></div><div id="qHead"></div><div id="qStage"><div id="qFold"></div><button id="qExit">خروج</button><div id="qPage"><div id="qText"></div></div></div><div id="qFoot"><button id="qPrev">السابقة</button> <b id="qPn"></b> <button id="qNext">التالية</button></div></div></div></div>
 <div id="toast" role="status"></div>
 <script>
 /*CORE*/
@@ -184,11 +189,11 @@ async function qDownload(){$('qGet').disabled=true;const why=[];
 function qHome(){$('qr').classList.remove('reading');$('qRead').classList.remove('full');$('qRead').hidden=true;$('qHome').hidden=false;$('qGet').hidden=!!QD;$('qGet').disabled=false;$('qCont').hidden=!QD;$('qStat').textContent=QD?'':'يُحمّل المصحف مرة واحدة بالإنترنت ثم يُحفظ على الجهاز.';
  $('qList').innerHTML='';if(QD)QD.forEach((s,i)=>{const b=document.createElement('button');b.append(el('span',f(i+1)+'. '+s.n),el('span','ص '+f(s.a[0][1])));b.onclick=()=>qShow(s.a[0][1]);$('qList').append(b)})}
 function qShow(p){QS.p=p;qKeep();$('qHome').hidden=true;$('qRead').hidden=false;$('qr').classList.add('reading');const T=$('qText');T.innerHTML='';let names=[],juz;
- QD.forEach((s,i)=>s.a.forEach((a,k)=>{if(a[1]!==p)return;juz=juz||a[2];if(!names.includes(s.n))names.push(s.n);let t=a[0];if(k===0){T.append(el('span',s.n,'sh'));const w=t.split(' ');if(i!==0&&i!==8&&w.length>4&&w[0].startsWith('ب')){T.append(el('span',w.slice(0,4).join(' '),'bs'));t=w.slice(4).join(' ')}}T.append(t+' ﴿'+f(k+1)+'﴾ ')}));
- $('qHead').textContent=names.join(' - ')+' | الجزء '+f(juz);$('qPn').textContent=f(p);qFit();$('qPage').scrollTop=0}
+ QD.forEach((s,i)=>s.a.forEach((a,k)=>{if(a[1]!==p)return;juz=juz||a[2];if(!names.includes(s.n))names.push(s.n);let t=a[0];if(k===0){T.append(el('span',s.n,'sh'));const w=t.split(' ');if(i!==0&&i!==8&&w.length>4&&w[0].startsWith('ب')){T.append(el('span',w.slice(0,4).join(' '),'bs'));t=w.slice(4).join(' ')}}{const x=el('span',t+' ﴿'+f(k+1)+'﴾ ','ay');x.dataset.n=auFirst(i)+k;x.onclick=()=>{if(!$('qAu').hidden&&$('auMode').value==='a'){auStart(+x.dataset.n)}};T.append(x)}}));
+ $('qHead').textContent=names.join(' - ')+' | الجزء '+f(juz);$('qPn').textContent=f(p);qFit();$('qPage').scrollTop=0;if(auN)auMark()}
 function qFit(){if($('qRead').hidden)return;const P=$('qPage'),T=$('qText'),W=P.clientWidth;let base;
  if(innerWidth>innerHeight)base=W/24;else{let lo=12,hi=W/11;for(let i=0;i<10;i++){const m=(lo+hi)/2;T.style.fontSize=m+'px';T.offsetHeight<=P.clientHeight-28?lo=m:hi=m}base=lo}
- T.style.fontSize=base*(QS.z||1)+'px'}
+ T.style.fontSize=base*(QS.z||1.08)+'px'}
 function qZoom(z){QS.z=Math.min(3,Math.max(.8,z));qKeep();qFit()}
 function qFold(dx){const F=$('qFold'),n=Math.min(140,Math.abs(dx)*.6);F.style.width=F.style.height=n+'px';F.style.left=dx>0?'0':'auto';F.style.right=dx>0?'auto':'0';F.style.setProperty('--a',dx>0?'to bottom right':'to bottom left')}
 function qTurn(d){const p=QS.p+d,P=$('qPage');if(qBusy)return;if(p<1||p>604){P.style.transform='';qFold(0);return}qBusy=true;qFold(d*200);P.style.transformOrigin=d>0?'right center':'left center';P.style.transition='transform .3s';P.style.transform='rotateY('+d*90+'deg)';
@@ -205,8 +210,33 @@ function qFull(on){$('qRead').classList.toggle('full',on);const d=document.docum
 $('qFs').onclick=()=>qFull(true);$('qExit').onclick=()=>qFull(false);
 addEventListener('resize',()=>setTimeout(qFit,150));document.fonts&&document.fonts.addEventListener('loadingdone',qFit);
 $('openQr').onclick=async()=>{$('qr').hidden=false;document.body.style.overflow='hidden';if(!QD){try{const d=await qDb('readonly');if(d&&qValid(d))QD=d}catch(e){}}qHome()};
-$('qBack').onclick=()=>{qFull(false);$('qr').hidden=true;document.body.style.overflow=''};$('qGet').onclick=qDownload;$('qIdx').onclick=qHome;$('qCont').onclick=()=>qShow(QS.p);
+$('qBack').onclick=()=>{auStop();qFull(false);$('qr').hidden=true;document.body.style.overflow=''};$('qGet').onclick=qDownload;$('qIdx').onclick=qHome;$('qCont').onclick=()=>qShow(QS.p);
 $('qGo').onclick=()=>{const n=parseN($('qNum').value);if(!QD)return toast('حمّل المصحف أولًا');n&&n<=604?qShow(n):toast('أدخل رقمًا من ١ إلى ٦٠٤')};
 $('qPrev').onclick=()=>qTurn(-1);$('qNext').onclick=()=>qTurn(1);
 $('qSm').onclick=()=>qZoom((QS.z||1)-.15);$('qBg').onclick=()=>qZoom((QS.z||1)+.15);
+const au=new Audio();let auList=null,auSur=null,auN=0,auEnd=0,auTry=0,auKey='';
+const AR=['128','64','192','40','32'];
+function auFirst(i){let n=1;for(let k=0;k<i;k++)n+=QD[k].a.length;return n}
+function auFind(n){let k=n;for(let i=0;i<114;i++){if(k<=QD[i].a.length)return[i,k-1];k-=QD[i].a.length}}
+const auSay=t=>$('auStat').textContent=t;
+async function auLoad(){const R=$('auRec');R.innerHTML='';auSay('جارٍ تحميل قائمة القراء…');const mode=$('auMode').value;$('auOnlyL').hidden=$('auPage').hidden=mode==='s';
+ try{if(mode==='a'){if(!auList)auList=(await qJson('https://api.alquran.cloud/v1/edition?format=audio&language=ar&type=versebyverse')).data.map(e=>[e.name,e.identifier]);auList.forEach(([n,v])=>R.add(new Option(n,v)))}
+  else{if(!auSur){auSur=[];(await qJson('https://www.mp3quran.net/api/v3/reciters?language=ar')).reciters.forEach(r=>r.moshaf.forEach(m=>auSur.push([r.name+' – '+m.name,m.server,m.surah_list.split(',')])));auSur.sort((a,b)=>a[0].localeCompare(b[0],'ar'))}auSur.forEach((x,i)=>R.add(new Option(x[0],i)))}
+  auSay('')}catch(e){auSay('تعذر تحميل قائمة القراء. التلاوة تحتاج إلى الإنترنت.')}}
+function auMark(){document.querySelectorAll('.ay.on').forEach(x=>x.classList.remove('on'));if($('auMode').value!=='a'||!auN||$('qRead').hidden||$('auOnly').checked)return;
+ const[i,k]=auFind(auN),p=QD[i].a[k][1];if(QS.p!==p)qShow(p);const x=document.querySelector('.ay[data-n="'+auN+'"]');if(x){x.classList.add('on');x.scrollIntoView({block:'nearest'})}}
+function auSrc(){au.src='https://cdn.islamic.network/quran/audio/'+AR[auTry]+'/'+$('auRec').value+'/'+auN+'.mp3';au.play().catch(e=>{if(e.name==='NotAllowedError')auSay('اضغط تشغيل')})}
+function auAyah(n){auN=n;auTry=0;auKey='a';const[i,k]=auFind(n);auSay(QD[i].n+' – الآية '+f(k+1));auMark();auSrc()}
+function auStart(n){if(!$('auRec').value)return auSay('اختر القارئ أولًا');const s=+$('auSura').value;
+ if($('auMode').value==='s'){const x=auSur[+$('auRec').value],id=String(s+1);if(!x[2].includes(id))return auSay('هذه السورة غير متاحة لهذا القارئ');auKey='s';auN=0;au.src=x[1]+id.padStart(3,'0')+'.mp3';au.play().catch(()=>auSay('اضغط تشغيل'));auSay(QD[s].n+' – '+x[0]);return}
+ const a=n||auFirst(s);auEnd=n?6236:auFirst(s)+QD[s].a.length-1;auAyah(a)}
+function auStop(){auKey='';auN=0;au.pause();au.removeAttribute('src');auMark();auSay('')}
+au.onended=()=>{if(auKey==='a'&&auN<auEnd)auAyah(auN+1);else auStop()};
+au.onerror=()=>{if(!auKey)return;if(auKey==='a'&&++auTry<AR.length)return auSrc();auSay('تعذر تشغيل الصوت. تأكد من الإنترنت أو اختر قارئًا آخر.')};
+$('auPlay').onclick=()=>{if(au.src&&au.paused&&!au.ended)au.play().catch(()=>{});else auStart()};
+$('auPause').onclick=()=>au.pause();$('auStop').onclick=auStop;
+$('auPage').onclick=()=>{if($('qRead').hidden)return auSay('افتح صفحة من المصحف أولًا');const x=document.querySelector('.ay');x&&auStart(+x.dataset.n)};
+$('auMode').onchange=()=>{auStop();auLoad()};$('auRec').onchange=auStop;$('auSura').onchange=auStop;$('auOnly').onchange=auMark;
+$('qAuBtn').onclick=$('qAuBtn2').onclick=()=>{if(!QD)return toast('حمّل المصحف أولًا');const h=$('qAu');h.hidden=!h.hidden;if(!h.hidden){if(!$('auSura').length)QD.forEach((s,i)=>$('auSura').add(new Option(f(i+1)+'. '+s.n,i)));if(!$('auRec').length)auLoad()}setTimeout(qFit,50)};
+$('qTheme').onchange=e=>{QS.th=e.target.value;qKeep();$('qPage').className=QS.th};$('qTheme').value=QS.th||'';$('qPage').className=QS.th||'';
 </script></body></html>
