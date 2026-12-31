@@ -37,7 +37,7 @@ body.q{padding:max(14px,env(safe-area-inset-top)) 26px calc(34px + env(safe-area
 #qFold{position:absolute;top:0;width:0;height:0;pointer-events:none;z-index:2;background:linear-gradient(var(--a),#0000 0 50%,#c9b06c 50%,#f6ecc8 75%);filter:drop-shadow(0 4px 5px #0008)}
 .full #qBar,.full #qHead,.full #qFoot{display:none}#qExit{display:none;position:absolute;bottom:4px;left:4px;z-index:3;opacity:.55}.full #qExit{display:block}
 #qAu{border:1px solid var(--gold);border-radius:10px;padding:4px;margin:4px 0;background:var(--card)}#qAu select{max-width:48%;margin:2px;padding:6px}#qAu button{padding:6px 10px}
-.ay.on{background:#ffe27a;color:#000;border-radius:6px}.full #qAu select,.full #qAu label{display:none}#qAu[hidden]{display:none}
+.ay.on{background:#ffe27a;color:#000;border-radius:6px}.full #qAu select,.full #qAu label,.full #svBtn,.full #svBox{display:none}#svBox[hidden]{display:none}#qAu[hidden]{display:none}
 #qPage.pw{background:#fff!important;color:#000!important}#qPage.pg{background:#e3f0e2!important;color:#0c2a18!important}#qPage.pn{background:#111a17!important;color:#f1e8cc!important}.pn .sh{background:#26362f}
 button,select{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}button:active{transform:scale(.94)}
 #pl[hidden],#plView[hidden]{display:none}#box{z-index:9!important}#plRing{display:block;margin:8px auto;width:190px;height:190px;border-radius:50%;border:8px double var(--gold);background:var(--em);color:#fff;font-size:2.2rem}#plRing small{display:block;font-size:.95rem}
@@ -69,7 +69,7 @@ button,select{touch-action:manipulation;-webkit-user-select:none;user-select:non
 <select id="aCat"></select><select id="aSel"></select><button id="openPl" class="on" style="font-weight:bold">صمّم خطتك</button><div id="aTitle"></div><div id="aText" class="ar"></div><button id="aRing"></button><div id="aStep"></div>
 <button id="aPrev">السابق</button><button id="aAgain">إعادة العد</button><button id="aNext">التالي</button><div id="aMore"></div></div></div>
 <div id="qr" hidden><div class="qw"><div id="qAu" hidden><select id="auMode"><option value="a">آية بآية مع العرض (حفص)</option><option value="s">سورة كاملة (روايات متعددة، صوت فقط)</option></select><select id="auRec"></select><br><select id="auSura"></select><label id="auOnlyL"><input type="checkbox" id="auOnly" style="width:auto"> صوت فقط</label><br>
-<button id="auPlay">تشغيل</button><button id="auPause">إيقاف مؤقت</button><button id="auStop">إيقاف</button><button id="auPage">من هذه الصفحة</button><div id="auStat"></div></div>
+<button id="auPlay">تشغيل</button><button id="auPause">إيقاف مؤقت</button><button id="auStop">إيقاف</button><button id="auPage">من هذه الصفحة</button><div id="auStat"></div><button id="svBtn" style="background:#b4531d;color:#fff;border-color:#ffd28a;font-weight:bold">حفظ الصوت</button><div id="svBox" hidden style="border:2px solid #b4531d;border-radius:10px;padding:4px;max-height:38vh;overflow:auto"><button id="svS">حفظ السورة الحالية</button><button id="svJ">حفظ الجزء الحالي</button><button id="svAll">حفظ المصحف كاملًا</button><button id="svFiles">الملفات المحفوظة</button><button id="svCancel" hidden>إلغاء الحفظ</button><div id="svStat"></div><div id="svList"></div></div></div>
 <div id="qHome"><button id="qBack">رجوع</button><h2>الْقُرْآنُ الْكَرِيمُ</h2><p id="qStat"></p><button id="qAuBtn2">التلاوة الصوتية</button><div><button id="mmGetAll">حفظ خط مصحف المدينة دون إنترنت</button><div id="mmStat"></div></div><button id="qGet">تحميل المصحف</button>
 <button id="qCont">متابعة القراءة</button><br><input id="qNum" inputmode="numeric" placeholder="رقم الصفحة"><button id="qGo">انتقال</button><div id="qList"></div><small>النص: مشروع تنزيل Tanzil، عبر Al Quran Cloud</small></div>
 <div id="qRead" hidden><div id="qBar"><button id="qIdx">الفهرس</button><button id="qSm">أ−</button><button id="qBg">أ+</button><button id="qFs">ملء الشاشة</button><button id="qAuBtn">التلاوة</button><select id="qTheme"><option value="">كريمي</option><option value="pw">أبيض</option><option value="pg">أخضر</option><option value="pn">ليلي</option></select></div><div id="qHead"></div><div id="qStage"><div id="qFold"></div><button id="qExit">خروج</button><div id="qPage"><div id="qText"></div></div></div><div id="qFoot"><button id="qPrev">السابقة</button> <b id="qPn"></b> <button id="qNext">التالية</button></div></div></div></div>
@@ -255,16 +255,16 @@ function auFirst(i){let n=1;for(let k=0;k<i;k++)n+=QD[k].a.length;return n}
 function auFind(n){let k=n;for(let i=0;i<114;i++){if(k<=QD[i].a.length)return[i,k-1];k-=QD[i].a.length}}
 const auSay=t=>$('auStat').textContent=t;
 async function auLoad(){const R=$('auRec');R.innerHTML='';auSay('جارٍ تحميل قائمة القراء…');const mode=$('auMode').value;$('auOnlyL').hidden=$('auPage').hidden=mode==='s';
- try{if(mode==='a'){if(!auList)auList=(await qJson('https://api.alquran.cloud/v1/edition?format=audio&language=ar&type=versebyverse')).data.map(e=>[e.name,e.identifier]);auList.forEach(([n,v])=>R.add(new Option(n,v)))}
-  else{if(!auSur){auSur=[];(await qJson('https://www.mp3quran.net/api/v3/reciters?language=ar')).reciters.forEach(r=>r.moshaf.forEach(m=>auSur.push([r.name+' – '+m.name,m.server,m.surah_list.split(',')])));auSur.sort((a,b)=>a[0].localeCompare(b[0],'ar'))}auSur.forEach((x,i)=>R.add(new Option(x[0],i)))}
+ try{if(mode==='a'){if(!auList){try{auList=(await qJson('https://api.alquran.cloud/v1/edition?format=audio&language=ar&type=versebyverse')).data.map(e=>[e.name,e.identifier]);localStorage.setItem('hayatRecA',JSON.stringify(auList))}catch(e){auList=JSON.parse(localStorage.getItem('hayatRecA'));if(!auList)throw e}}auList.forEach(([n,v])=>R.add(new Option(n,v)))}
+  else{if(!auSur){try{auSur=[];(await qJson('https://www.mp3quran.net/api/v3/reciters?language=ar')).reciters.forEach(r=>r.moshaf.forEach(m=>auSur.push([r.name+' – '+m.name,m.server,m.surah_list.split(',')])));auSur.sort((a,b)=>a[0].localeCompare(b[0],'ar'));localStorage.setItem('hayatRecS',JSON.stringify(auSur))}catch(e){auSur=JSON.parse(localStorage.getItem('hayatRecS'));if(!auSur)throw e}}auSur.forEach((x,i)=>R.add(new Option(x[0],i)))}
   auSay('')}catch(e){auSay('تعذر تحميل قائمة القراء. التلاوة تحتاج إلى الإنترنت.')}}
 function auMark(){document.querySelectorAll('.ay.on').forEach(x=>x.classList.remove('on'));if($('auMode').value!=='a'||!auN||$('qr').hidden||$('qRead').hidden||$('auOnly').checked)return;
  const[i,k]=auFind(auN),p=QD[i].a[k][1];if(QS.p!==p)qShow(p);const x=document.querySelectorAll('.ay[data-n="'+auN+'"]');x.forEach(e=>e.classList.add('on'));x.length&&x[0].scrollIntoView({block:'nearest'})}
-function auSrc(){au.src='https://cdn.islamic.network/quran/audio/'+AR[auTry]+'/'+$('auRec').value+'/'+auN+'.mp3';au.play().catch(e=>{if(e.name==='NotAllowedError')auSay('اضغط تشغيل')})}
+function auSrc(){svPlay('a|'+$('auRec').value+'|'+auN,'https://cdn.islamic.network/quran/audio/'+AR[auTry]+'/'+$('auRec').value+'/'+auN+'.mp3')}
 function auAyah(n){auN=n;auTry=0;auKey='a';const[i,k]=auFind(n);auSay(QD[i].n+' – الآية '+f(k+1));auMark();auSrc()}
 function auFresh(){au.onended=au.onerror=null;au.pause();au.removeAttribute('src');au=new Audio();au.onended=auEnded;au.onerror=auError}
 function auStart(n){if(!$('auRec').value)return auSay('اختر القارئ أولًا');const s=+$('auSura').value;auFresh();
- if($('auMode').value==='s'){const x=auSur[+$('auRec').value],id=String(s+1);if(!x[2].includes(id))return auSay('هذه السورة غير متاحة لهذا القارئ');auKey='s';auN=0;au.src=x[1]+id.padStart(3,'0')+'.mp3';au.play().catch(()=>auSay('اضغط تشغيل'));auSay(QD[s].n+' – '+x[0]);return}
+ if($('auMode').value==='s'){const x=auSur[+$('auRec').value],id=String(s+1);if(!x[2].includes(id))return auSay('هذه السورة غير متاحة لهذا القارئ');auKey='s';auN=0;svPlay('s|'+x[1]+'|'+s,x[1]+id.padStart(3,'0')+'.mp3');auSay(QD[s].n+' – '+x[0]);return}
  const a=n||auFirst(s);auEnd=n?6236:auFirst(s)+QD[s].a.length-1;auAyah(a)}
 function auStop(){auKey='';auN=0;au.pause();au.removeAttribute('src');auMark();auSay('')}
 const auEnded=()=>{if(auKey==='a'&&auN<auEnd)auAyah(auN+1);else auStop()};
@@ -315,4 +315,38 @@ $('edAdd').onclick=()=>{const p=PL.l[PL.c],x=$('edTxt').value.trim(),n=parseN($(
 $('edSet').onclick=()=>{const n=parseN($('edCount').value);if(!n)return toast('اكتب عددًا صحيحًا');plCur(PL.l[PL.c]).n=n;$('edCount').value='';plSave();plDraw();toast('تم تغيير العدد')};
 $('edDur').onchange=e=>{PL.l[PL.c].d=+e.target.value;plSave();plDraw()};
 $('openPl').onclick=()=>{$('pl').hidden=false;plDraw()};$('plBack').onclick=()=>$('pl').hidden=true;
+let svDbP,svStop=false,svBusy=false,svUrl='';const svHas=new Set();
+const svDb=()=>svDbP||(svDbP=new Promise((ok,no)=>{const o=indexedDB.open('hayatAudio',1);o.onupgradeneeded=()=>{o.result.createObjectStore('a');o.result.createObjectStore('g')};o.onsuccess=()=>ok(o.result);o.onerror=()=>no(o.error)}));
+async function svOp(store,mode,fn){const db=await svDb();return new Promise((ok,no)=>{const t=db.transaction(store,mode),r=fn(t.objectStore(store));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)})}
+const svGet=k=>svOp('a','readonly',s=>s.get(k)),svGroups=()=>svOp('g','readonly',s=>s.getAll());
+svOp('a','readonly',s=>s.getAllKeys()).then(k=>k.forEach(x=>svHas.add(x))).catch(()=>{});
+function svPlay(key,url){const el=au,n=auN,go=src=>{el.src=src;el.play().catch(e=>{if(e.name==='NotAllowedError')auSay('اضغط تشغيل')})};
+ if(!svHas.has(key))return go(url);svGet(key).then(b=>{if(el!==au||n!==auN||!auKey)return;URL.revokeObjectURL(svUrl);svUrl=URL.createObjectURL(b);go(svUrl)}).catch(()=>go(url))}
+const svSize=b=>b<1048576?f(Math.max(1,Math.round(b/1024)))+' كيلوبايت':f(+(b/1048576).toFixed(1))+' ميجابايت';
+function svWhere(){if(auKey==='a'&&auN){const[i,k]=auFind(auN);return{s:i,j:QD[i].a[k][2]}}const x=!$('qRead').hidden&&document.querySelector('.ay');if(x){const[i,k]=auFind(+x.dataset.n);return{s:i,j:QD[i].a[k][2]}}const s=+$('auSura').value;return{s,j:QD[s].a[0][2]}}
+function svPlan(kind){const mode=$('auMode').value,o=$('auRec').selectedOptions[0];if(!o)throw new Error('اختر القارئ أولًا');const w=svWhere();let items=[],label=kind==='s'?'سورة '+QD[w.s].n.replace(/^\S+\s/,''):kind==='j'?'الجزء '+f(w.j):'المصحف كاملًا',rec;
+ if(mode==='a'){rec=o.value;let n=0;QD.forEach((su,i)=>su.a.forEach(a=>{n++;if(kind==='all'||(kind==='s'&&i===w.s)||(kind==='j'&&a[2]===w.j))items.push({k:'a|'+rec+'|'+n,u:['128','64','192','40','32'].map(q=>'https://cdn.islamic.network/quran/audio/'+q+'/'+rec+'/'+n+'.mp3'),len:a[0].length})}))}
+ else{if(kind==='j')throw new Error('حفظ الجزء متاح في وضع «آية بآية» فقط، لأن هذه التلاوات ملف لكل سورة');const x=auSur[+o.value];rec=x[1];x[2].map(Number).filter(id=>kind==='all'||id===w.s+1).forEach(id=>items.push({k:'s|'+rec+'|'+(id-1),u:[rec+String(id).padStart(3,'0')+'.mp3'],len:1}))}
+ if(!items.length)throw new Error('هذه السورة غير متاحة لهذا القارئ');return{id:mode+'|'+rec+'|'+label,rec:o.text,label,items,mode}}
+async function svFetch(it){for(const u of it.u){try{const r=await fetch(u);if(r.ok){const b=await r.blob();if(b.size)return b}}catch(e){}}throw new Error('fetch')}
+async function svEstimate(p){const todo=p.items.filter(i=>!svHas.has(i.k));if(!todo.length)return{bytes:0,exact:true,todo};
+ if(p.mode==='s'){let t=0;for(const it of todo){const r=await fetch(it.u[0],{method:'HEAD'});const n=+r.headers.get('content-length');if(!r.ok||!n)return{bytes:0,todo};t+=n}return{bytes:t,exact:true,todo}}
+ const m=Math.min(12,todo.length),pick=[...Array(m)].map((_,i)=>todo[Math.floor(i*todo.length/m)]);let b=0,l=0;for(const it of pick){b+=(await svFetch(it)).size;l+=it.len}
+ return{bytes:Math.round(b/l*todo.reduce((a,i)=>a+i.len,0)),exact:false,todo}}
+async function svSave(kind){if(svBusy)return toast('يوجد حفظ جارٍ');const S2=$('svStat');svBusy=true;try{const p=svPlan(kind);S2.textContent='جارٍ حساب الحجم…';let e;try{e=await svEstimate(p)}catch(x){throw new Error('تعذر الوصول إلى ملفات هذا القارئ للحفظ. تأكد من الإنترنت أو اختر قارئًا آخر')}
+ const size=e.todo.length?(e.bytes?(e.exact?'':'نحو ')+svSize(e.bytes):'غير معروف'):'محفوظ مسبقًا';
+ if(!await ask('حفظ '+p.label+'\nالقارئ: '+p.rec+'\nالحجم المطلوب: '+size)){S2.textContent='';return}
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(x){}
+ const g={id:p.id,rec:p.rec,label:p.label,keys:p.items.map(i=>i.k),bytes:0,done:false},put=()=>svOp('g','readwrite',s=>s.put(g,g.id));await put();
+ svStop=false;$('svCancel').hidden=false;let next=0,ok=0,fail=0;const one=async()=>{while(next<e.todo.length&&!svStop&&fail<6){const it=e.todo[next++];try{const b=await svFetch(it);await svOp('a','readwrite',s=>s.put(b,it.k));svHas.add(it.k);ok++}catch(x){fail++}S2.textContent='جارٍ الحفظ: '+f(ok)+' من '+f(e.todo.length)}};
+ await Promise.all([one(),one(),one()]);
+ for(const k of g.keys)if(svHas.has(k)){const b=await svGet(k);g.bytes+=b?b.size:0}g.done=g.keys.every(k=>svHas.has(k));await put();
+ S2.textContent=g.done?'تم الحفظ. الحجم المحفوظ: '+svSize(g.bytes):'لم يكتمل الحفظ (المحفوظ '+svSize(g.bytes)+'). أعد المحاولة للإكمال'}
+ catch(x){S2.textContent=x.message}finally{svBusy=false;$('svCancel').hidden=true}}
+async function svDelete(list){const all=await svGroups(),gone=new Set(list.map(g=>g.id)),keep=new Set(all.filter(g=>!gone.has(g.id)).flatMap(g=>g.keys));
+ for(const g of list){await svOp('a','readwrite',s=>{g.keys.forEach(k=>{if(!keep.has(k)){s.delete(k);svHas.delete(k)}})});await svOp('g','readwrite',s=>s.delete(g.id))}}
+async function svList(){const L=$('svList');L.innerHTML='';if(svBusy)return toast('انتظر انتهاء الحفظ أو ألغه');const all=await svGroups();if(!all.length){L.append(el('div','لا توجد ملفات محفوظة'));return}
+ all.forEach(g=>{const d=el('div',g.rec+' — '+g.label+' — '+svSize(g.bytes)+(g.done?'':' (غير مكتمل)'));d.style.borderBottom='1px solid var(--gold)';btn(d,'حذف',async()=>{if(!await ask('حذف '+g.label+'\nالقارئ: '+g.rec+'؟'))return;await svDelete([g]);svList()});L.append(d)});
+ btn(L,'حذف كل الملفات',async()=>{if(!await ask('حذف كل الملفات الصوتية المحفوظة لجميع القراء؟'))return;await svDelete(all);svList()})}
+$('svBtn').onclick=()=>{$('svBox').hidden=!$('svBox').hidden;setTimeout(qFit,50)};$('svS').onclick=()=>svSave('s');$('svJ').onclick=()=>svSave('j');$('svAll').onclick=()=>svSave('all');$('svFiles').onclick=svList;$('svCancel').onclick=()=>svStop=true;
 </script></body></html>
